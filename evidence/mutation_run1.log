@@ -1,0 +1,589 @@
+Mutation experiment: run1
+Python 3.13.3 on Windows
+Mutants: 22
+
+Baseline, starter suite: 2 passed, 0 failed
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+Baseline, expanded suite: 78 passed, 0 failed
+........................................................................ [ 92%]
+......                                                                   [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+78 passed in 0.11s
+
+
+======================================================================
+M01 bookstore/pricing.py:2  subtotal < 0  ->  subtotal <= 0
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+...................................F.......FF...F....................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:3: ValueError: negative subtotal
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:3: ValueError: negative subtotal
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:3: ValueError: negative subtotal
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:3: ValueError: negative subtotal
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p1_zero_subtotal_is_valid - ValueError: ne...
+FAILED tests/test_pricing.py::test_p2_discount_rate[0-True-False-10] - ValueE...
+FAILED tests/test_pricing.py::test_p2_discount_rate[0-False-True-5] - ValueEr...
+FAILED tests/test_pricing.py::test_p2_discount_rate[0-False-False-0] - ValueE...
+4 failed, 74 passed in 0.12s
+
+M01  bookstore/pricing.py:2             subtotal < 0 -> subtotal <= 0          starter=survived  expanded=killed (4 failing tests)
+======================================================================
+M02 bookstore/pricing.py:4  subtotal >= 10000  ->  subtotal > 10000
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+....................................FF.................................F [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 10 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 10 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 9500 == 9000
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-True-False-15] - as...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-True-True-15] - ass...
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+3 failed, 75 passed in 0.11s
+
+M02  bookstore/pricing.py:4        subtotal >= 10000 -> subtotal > 10000       starter=survived  expanded=killed (3 failing tests)
+======================================================================
+M03 bookstore/pricing.py:4  premium and subtotal  ->  premium or subtotal
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+.F......................................FFFF..FF..FF.................FF. [ 92%]
+..FF..                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:46: assert 4750 == ((5000 - 500) + 500)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 10
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 10
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 10
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 10
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 15 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 1350 == 1400
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4750 == 5000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 12750 == 15000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13750 == 15999
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_total_uses_pricing_flags - assert 4750 =...
+FAILED tests/test_pricing.py::test_p2_discount_rate[9999-True-False-10] - ass...
+FAILED tests/test_pricing.py::test_p2_discount_rate[9999-True-True-10] - asse...
+FAILED tests/test_pricing.py::test_p2_discount_rate[1-True-False-10] - assert...
+FAILED tests/test_pricing.py::test_p2_discount_rate[0-True-False-10] - assert...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-False-True-5] - ass...
+FAILED tests/test_pricing.py::test_p2_discount_rate[20000-False-True-5] - ass...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-False-False-0] - as...
+FAILED tests/test_pricing.py::test_p2_discount_rate[20000-False-False-0] - as...
+FAILED tests/test_pricing.py::test_p4_order_total[999-True-False-False-1400]
+FAILED tests/test_pricing.py::test_p4_order_total[5000-True-True-False-5000]
+FAILED tests/test_pricing.py::test_p4_order_total[15000-False-False-False-15000]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-False-False-False-15999]
+13 failed, 65 passed in 0.11s
+
+M03  bookstore/pricing.py:4     premium and subtotal -> premium or subtotal    starter=survived  expanded=killed (13 failing tests)
+======================================================================
+M04 bookstore/pricing.py:5  return 15  ->  return 14
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+....................................FFFF...............................F [ 92%]
+FF....                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 14 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 14 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 14 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 14 == 15
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 9100 == 9000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13400 == 13250
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 12900 == 12750
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-True-False-15] - as...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-True-True-15] - ass...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10001-True-False-15] - as...
+FAILED tests/test_pricing.py::test_p2_discount_rate[50000-True-True-15] - ass...
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-True-False-False-13250]
+FAILED tests/test_pricing.py::test_p4_order_total[15000-True-False-False-12750]
+7 failed, 71 passed in 0.11s
+
+M04  bookstore/pricing.py:5                return 15 -> return 14              starter=survived  expanded=killed (7 failing tests)
+======================================================================
+M05 bookstore/pricing.py:9  return 5  ->  return 6
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+............................................FFFF....................F... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 6 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 6 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 6 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:63: assert 6 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4134 == 4167
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p2_discount_rate[0-False-True-5] - assert ...
+FAILED tests/test_pricing.py::test_p2_discount_rate[9999-False-True-5] - asse...
+FAILED tests/test_pricing.py::test_p2_discount_rate[10000-False-True-5] - ass...
+FAILED tests/test_pricing.py::test_p2_discount_rate[20000-False-True-5] - ass...
+FAILED tests/test_pricing.py::test_p4_order_total[3333-False-True-False-4167]
+5 failed, 73 passed in 0.11s
+
+M05  bookstore/pricing.py:9                 return 5 -> return 6               starter=survived  expanded=killed (5 failing tests)
+======================================================================
+M06 bookstore/pricing.py:14  subtotal < 0  ->  subtotal <= 0
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+...................................F........................F....F...... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:15: ValueError: negative subtotal
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:15: ValueError: negative subtotal
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\pricing.py:15: ValueError: negative subtotal
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p1_zero_subtotal_is_valid - ValueError: ne...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[0-True-False-500] - ValueE...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[0-False-False-1000] - Valu...
+3 failed, 75 passed in 0.11s
+
+M06  bookstore/pricing.py:14            subtotal < 0 -> subtotal <= 0          starter=survived  expanded=killed (3 failing tests)
+======================================================================
+M07 bookstore/pricing.py:16  subtotal >= 15000  ->  subtotal > 15000
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+....................................................FFFF................ [ 92%]
+.FF...                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 1000 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 500 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 1500 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 500 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13250 == 12750
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 16000 == 15000
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p3_shipping_fee[15000-False-False-0] - ass...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[15000-True-False-0] - asse...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[15000-False-True-0] - asse...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[15000-True-True-0] - asser...
+FAILED tests/test_pricing.py::test_p4_order_total[15000-True-False-False-12750]
+FAILED tests/test_pricing.py::test_p4_order_total[15000-False-False-False-15000]
+6 failed, 72 passed in 0.11s
+
+M07  bookstore/pricing.py:16       subtotal >= 15000 -> subtotal > 15000       starter=survived  expanded=killed (6 failing tests)
+======================================================================
+M08 bookstore/pricing.py:19  return 500  ->  return 501
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+.F........................................................FFF........FFF [ 92%]
+F.....                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:46: assert 5001 == ((5000 - 500) + 500)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 501 == 500
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 501 == 500
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:88: assert 501 == 500
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 1401 == 1400
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 5001 == 5000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 9001 == 9000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13251 == 13250
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_total_uses_pricing_flags - assert 5001 =...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[14999-True-False-500] - as...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[14999-True-True-500] - ass...
+FAILED tests/test_pricing.py::test_p3_shipping_fee[0-True-False-500] - assert...
+FAILED tests/test_pricing.py::test_p4_order_total[999-True-False-False-1400]
+FAILED tests/test_pricing.py::test_p4_order_total[5000-True-True-False-5000]
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-True-False-False-13250]
+8 failed, 70 passed in 0.11s
+
+M08  bookstore/pricing.py:19              return 500 -> return 501             starter=survived  expanded=killed (8 failing tests)
+======================================================================
+M09 bookstore/pricing.py:26  // 100  ->  / 100
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+....................................................................FF.. [ 92%]
+F.....                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4166.35 == 4167
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 1399.1 == 1400
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13249.15 == 13250
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_p4_order_total[3333-False-True-False-4167]
+FAILED tests/test_pricing.py::test_p4_order_total[999-True-False-False-1400]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-True-False-False-13250]
+3 failed, 75 passed in 0.11s
+
+M09  bookstore/pricing.py:26                  // 100 -> / 100                  starter=survived  expanded=killed (3 failing tests)
+======================================================================
+M10 bookstore/pricing.py:27  subtotal - discount  ->  subtotal + discount
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+.F..................................................................FFFF [ 92%]
+FF....                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:46: assert 6000 == ((5000 - 500) + 500)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4499 == 4167
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 1598 == 1400
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 6000 == 5000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 12000 == 9000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 17748 == 13250
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 17250 == 12750
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_total_uses_pricing_flags - assert 6000 =...
+FAILED tests/test_pricing.py::test_p4_order_total[3333-False-True-False-4167]
+FAILED tests/test_pricing.py::test_p4_order_total[999-True-False-False-1400]
+FAILED tests/test_pricing.py::test_p4_order_total[5000-True-True-False-5000]
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-True-False-False-13250]
+FAILED tests/test_pricing.py::test_p4_order_total[15000-True-False-False-12750]
+7 failed, 71 passed in 0.11s
+
+M10  bookstore/pricing.py:27     subtotal - discount -> subtotal + discount    starter=survived  expanded=killed (7 failing tests)
+======================================================================
+M11 bookstore/pricing.py:27  + shipping_fee  ->  - shipping_fee
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+FF.................................F..............................FFFFFF [ 92%]
+F..F..                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:37: assert 3000 == 5000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:46: assert 4000 == ((5000 - 500) + 500)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:35: assert -1000 == 1000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4000 == 6000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 3500 == 6500
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 2167 == 4167
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 400 == 1400
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 4000 == 5000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 8000 == 9000
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 12250 == 13250
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_pricing.py:115: assert 13999 == 15999
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_successful_order_state - assert 3000 == ...
+FAILED tests/test_orders.py::test_o2_total_uses_pricing_flags - assert 4000 =...
+FAILED tests/test_pricing.py::test_p1_zero_subtotal_is_valid - assert -1000 =...
+FAILED tests/test_pricing.py::test_p4_order_total[5000-False-False-False-6000]
+FAILED tests/test_pricing.py::test_p4_order_total[5000-False-False-True-6500]
+FAILED tests/test_pricing.py::test_p4_order_total[3333-False-True-False-4167]
+FAILED tests/test_pricing.py::test_p4_order_total[999-True-False-False-1400]
+FAILED tests/test_pricing.py::test_p4_order_total[5000-True-True-False-5000]
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-True-False-False-13250]
+FAILED tests/test_pricing.py::test_p4_order_total[14999-False-False-False-15999]
+11 failed, 67 passed in 0.11s
+
+M11  bookstore/pricing.py:27          + shipping_fee -> - shipping_fee         starter=survived  expanded=killed (11 failing tests)
+======================================================================
+M12 bookstore/orders.py:8  premium=False  ->  premium=True
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+F....................................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:37: assert 4100 == 5000
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_successful_order_state - assert 4100 == ...
+1 failed, 77 passed in 0.11s
+
+M12  bookstore/orders.py:8            premium=False -> premium=True           starter=survived  expanded=killed (1 failing tests)
+======================================================================
+M13 bookstore/orders.py:9  coupon=False  ->  coupon=True
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+F....................................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:37: assert 4800 == 5000
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_successful_order_state - assert 4800 == ...
+1 failed, 77 passed in 0.11s
+
+M13  bookstore/orders.py:9             coupon=False -> coupon=True            starter=survived  expanded=killed (1 failing tests)
+======================================================================
+M14 bookstore/orders.py:9  express=False  ->  express=True
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+F....................................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:37: assert 5500 == 5000
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_successful_order_state - assert 5500 == ...
+1 failed, 77 passed in 0.11s
+
+M14  bookstore/orders.py:9            express=False -> express=True           starter=survived  expanded=killed (1 failing tests)
+======================================================================
+M15 bookstore/orders.py:12  quantity <= 0  ->  quantity < 0
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+..........F............................................................. [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:88: Failed: DID NOT RAISE <class 'ValueError'>
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o1_invalid_order_rejected_without_side_effects[qty-0]
+1 failed, 77 passed in 0.11s
+
+M15  bookstore/orders.py:12           quantity <= 0 -> quantity < 0           starter=survived  expanded=killed (1 failing tests)
+======================================================================
+M16 bookstore/orders.py:12  or unit_price  ->  and unit_price
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+..........F.F........................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:88: Failed: DID NOT RAISE <class 'ValueError'>
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:88: Failed: DID NOT RAISE <class 'ValueError'>
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o1_invalid_order_rejected_without_side_effects[qty-0]
+FAILED tests/test_orders.py::test_o1_invalid_order_rejected_without_side_effects[price-0]
+2 failed, 76 passed in 0.11s
+
+M16  bookstore/orders.py:12           or unit_price -> and unit_price         starter=survived  expanded=killed (2 failing tests)
+======================================================================
+M17 bookstore/orders.py:12  unit_price <= 0  ->  unit_price < 0
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+............F........................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:88: Failed: DID NOT RAISE <class 'ValueError'>
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o1_invalid_order_rejected_without_side_effects[price-0]
+1 failed, 77 passed in 0.11s
+
+M17  bookstore/orders.py:12         unit_price <= 0 -> unit_price < 0         starter=survived  expanded=killed (1 failing tests)
+======================================================================
+M18 bookstore/orders.py:14  quantity > self  ->  quantity >= self
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+...F..FF................................................................ [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:15: ValueError: insufficient stock
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:15: ValueError: insufficient stock
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:15: ValueError: insufficient stock
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_two_orders_accumulate - ValueError: insu...
+FAILED tests/test_orders.py::test_o1_valid_quantities_boundaries[exact-stock]
+FAILED tests/test_orders.py::test_o1_exact_stock_order_empties_stock - ValueE...
+3 failed, 75 passed in 0.11s
+
+M18  bookstore/orders.py:14         quantity > self -> quantity >= self       starter=survived  expanded=killed (3 failing tests)
+======================================================================
+M19 bookstore/orders.py:17  -= quantity  ->  += quantity
+--- starter: killed
+.F                                                                       [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_starter.py:12: assert 7 == 3
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+1 failed, 1 passed in 0.05s
+
+--- expanded: killed
+F..FFFFF............FFF.F.F............................................. [ 92%]
+.....F                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:38: assert 7 == 3
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:58: assert 10 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:66: assert 6 == (5 - 1)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:66: assert 9 == (5 - 4)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:66: assert 10 == (5 - 5)
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:72: assert 10 == 0
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:127: assert 7 == 3
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:135: assert 9 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:142: assert 10 == 4
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:164: assert 7 == 3
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:183: assert 9 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_starter.py:12: assert 7 == 3
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o2_successful_order_state - assert 7 == 3
+FAILED tests/test_orders.py::test_o2_two_orders_accumulate - assert 10 == 0
+FAILED tests/test_orders.py::test_o1_valid_quantities_boundaries[min] - asser...
+FAILED tests/test_orders.py::test_o1_valid_quantities_boundaries[stock-1] - a...
+FAILED tests/test_orders.py::test_o1_valid_quantities_boundaries[exact-stock]
+FAILED tests/test_orders.py::test_o1_exact_stock_order_empties_stock - assert...
+FAILED tests/test_orders.py::test_o3_ship_placed_order - assert 7 == 3
+FAILED tests/test_orders.py::test_o4_cancel_placed_order_restores_stock - ass...
+FAILED tests/test_orders.py::test_o4_cancel_only_restores_its_own_quantity - ...
+FAILED tests/test_orders.py::test_o5_cancel_shipped_is_invalid - assert 7 == 3
+FAILED tests/test_orders.py::test_o5_cancel_cancelled_is_invalid_and_restores_once
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+12 failed, 66 passed in 0.11s
+
+M19  bookstore/orders.py:17             -= quantity -> += quantity            starter=killed    expanded=killed (12 failing tests)
+======================================================================
+M20 bookstore/orders.py:24  != 'PLACED'  ->  == 'PLACED'
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+....................F..FFF.............................................. [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:25: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:25: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:25: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:171: Failed: DID NOT RAISE <class 'ValueError'>
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o3_ship_placed_order - ValueError: invalid ...
+FAILED tests/test_orders.py::test_o5_ship_shipped_is_invalid - ValueError: in...
+FAILED tests/test_orders.py::test_o5_cancel_shipped_is_invalid - ValueError: ...
+FAILED tests/test_orders.py::test_o5_ship_cancelled_is_invalid - Failed: DID ...
+4 failed, 74 passed in 0.11s
+
+M20  bookstore/orders.py:24             != 'PLACED' -> == 'PLACED'            starter=survived  expanded=killed (4 failing tests)
+======================================================================
+M21 bookstore/orders.py:30  != 'PLACED'  ->  == 'PLACED'
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.05s
+
+--- expanded: killed
+.................F...FF.FFF............................................. [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:31: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:31: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:31: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:161: Failed: DID NOT RAISE <class 'ValueError'>
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:31: ValueError: invalid transition
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\bookstore\orders.py:31: ValueError: invalid transition
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o1_duplicate_id_rejected_even_after_cancel
+FAILED tests/test_orders.py::test_o4_cancel_placed_order_restores_stock - Val...
+FAILED tests/test_orders.py::test_o4_cancel_only_restores_its_own_quantity - ...
+FAILED tests/test_orders.py::test_o5_cancel_shipped_is_invalid - Failed: DID ...
+FAILED tests/test_orders.py::test_o5_ship_cancelled_is_invalid - ValueError: ...
+FAILED tests/test_orders.py::test_o5_cancel_cancelled_is_invalid_and_restores_once
+6 failed, 72 passed in 0.11s
+
+M21  bookstore/orders.py:30             != 'PLACED' -> == 'PLACED'            starter=survived  expanded=killed (6 failing tests)
+======================================================================
+M22 bookstore/orders.py:32  += order  ->  -= order
+--- starter: survived
+..                                                                       [100%]
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+2 passed in 0.06s
+
+--- expanded: killed
+.....................FF...F............................................. [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:135: assert 1 == 5
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:142: assert 0 == 4
+C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\tests\test_orders.py:183: assert 1 == 5
+- generated xml file: C:\Users\elifs\AppData\Local\Temp\tmpxq04pgtw\project\report.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_o4_cancel_placed_order_restores_stock - ass...
+FAILED tests/test_orders.py::test_o4_cancel_only_restores_its_own_quantity - ...
+FAILED tests/test_orders.py::test_o5_cancel_cancelled_is_invalid_and_restores_once
+3 failed, 75 passed in 0.11s
+
+M22  bookstore/orders.py:32                += order -> -= order               starter=survived  expanded=killed (3 failing tests)
+
+SUMMARY
+starter  killed=1, survived=21, equivalent=0, invalid=0, timeout=0
+         mutation score = 1 / 22 = 4.5%
+expanded killed=22, survived=0, equivalent=0, invalid=0, timeout=0
+         mutation score = 22 / 22 = 100.0%
+Survivors of the expanded suite: none
