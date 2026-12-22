@@ -1,0 +1,30 @@
+Python 3.13.3 on Windows
+place  = test_place_reduces_stock
+ship   = test_ship_placed_order
+second = test_second_order_uses_remaining_stock
+
+=== flaky_before.py ===
+run  1 (seed  1): FAIL   ship:FAILED -> second:FAILED -> place:FAILED
+run  2 (seed  2): FAIL   ship:FAILED -> second:FAILED -> place:FAILED
+run  3 (seed  3): FAIL   ship:FAILED -> second:FAILED -> place:FAILED
+run  4 (seed  4): FAIL   second:FAILED -> ship:FAILED -> place:FAILED
+run  5 (seed  5): PASS   place:PASSED -> ship:PASSED -> second:PASSED
+run  6 (seed  6): FAIL   ship:FAILED -> place:PASSED -> second:PASSED
+run  7 (seed  7): FAIL   second:FAILED -> place:FAILED -> ship:PASSED
+run  8 (seed  8): FAIL   second:FAILED -> ship:FAILED -> place:FAILED
+run  9 (seed  9): PASS   place:PASSED -> second:PASSED -> ship:PASSED
+run 10 (seed 10): FAIL   ship:FAILED -> place:PASSED -> second:PASSED
+flaky_before: 2/10 runs passed
+
+=== flaky_after.py ===
+run  1 (seed  1): PASS   ship:PASSED -> second:PASSED -> place:PASSED
+run  2 (seed  2): PASS   ship:PASSED -> second:PASSED -> place:PASSED
+run  3 (seed  3): PASS   ship:PASSED -> second:PASSED -> place:PASSED
+run  4 (seed  4): PASS   second:PASSED -> ship:PASSED -> place:PASSED
+run  5 (seed  5): PASS   place:PASSED -> ship:PASSED -> second:PASSED
+run  6 (seed  6): PASS   ship:PASSED -> place:PASSED -> second:PASSED
+run  7 (seed  7): PASS   second:PASSED -> place:PASSED -> ship:PASSED
+run  8 (seed  8): PASS   second:PASSED -> ship:PASSED -> place:PASSED
+run  9 (seed  9): PASS   place:PASSED -> second:PASSED -> ship:PASSED
+run 10 (seed 10): PASS   ship:PASSED -> place:PASSED -> second:PASSED
+flaky_after: 10/10 runs passed
